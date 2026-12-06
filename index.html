@@ -6,7 +6,8 @@
 <meta name="theme-color" content="#0a0a0a">
 <title>Synthro</title>
 <meta name="description" content="Synthro - a 28.97M parameter LLM built from scratch in PyTorch by Shiva Saini.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='white'/%3E%3Ctext x='50' y='70' font-size='62' font-family='Arial' font-weight='bold' text-anchor='middle' fill='black'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -27,7 +28,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* sidebar */
 .side{background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:12px;padding-top:max(12px,env(safe-area-inset-top));min-height:0}
 .brand{display:flex;align-items:center;gap:10px;padding:6px 8px 14px;font-weight:700;font-size:18px;letter-spacing:.2px}
-.logo{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:16px;font-weight:700;flex:none}
+.logo{width:30px;height:30px;border-radius:8px;background:#000 url(/logo.png) center/cover no-repeat;flex:none;font-size:0;color:transparent;overflow:hidden}
 .new{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:14.5px}
 .new:hover{background:var(--panel)}
 .list{flex:1;overflow-y:auto;margin:14px -4px 0;padding:0 4px;min-height:0}
@@ -39,7 +40,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .item:hover .del,.item.on .del,.item .del:focus-visible{opacity:1}
 .item .del:hover{color:var(--danger)}
 .empty-list{color:var(--muted);font-size:14px;padding:8px 10px}
-.side-foot{padding:12px 8px 4px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:8px}
+.side-foot{padding:12px 8px 4px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);margin-top:8px}
+.side-foot a{color:inherit;text-decoration:none}.side-foot a:hover{color:var(--text)}
 
 /* main */
 .main{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
@@ -56,7 +58,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .thread{max-width:740px;margin:0 auto;padding:8px 18px 24px}
 
 .hero{max-width:740px;margin:0 auto;padding:12vh 18px 0;text-align:center}
-.hero .logo{width:52px;height:52px;font-size:26px;margin:0 auto 18px}
+.hero .logo{width:64px;height:64px;border-radius:16px;margin:0 auto 18px}
 .hero h1{font-size:clamp(26px,5vw,34px);font-weight:700;letter-spacing:-.3px;line-height:1.2}
 .hero p{color:var(--muted);margin-top:8px}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px;text-align:left}
@@ -66,7 +68,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .msg{display:flex;gap:12px;margin:22px 0;align-items:flex-start}
 .msg.user{justify-content:flex-end}
 .msg.user .bubble{background:var(--raise);padding:10px 16px;border-radius:20px 20px 6px 20px;max-width:82%}
-.msg.bot .logo{width:28px;height:28px;font-size:14px;margin-top:2px}
+.msg.bot .logo{width:28px;height:28px;border-radius:7px;margin-top:2px}
 .msg.bot .body{flex:1;min-width:0}
 .bubble,.body .txt{white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.err .txt{color:var(--danger)}
@@ -82,6 +84,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .composer-wrap{padding:6px 14px calc(10px + env(safe-area-inset-bottom))}
 .composer{max-width:740px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:8px 8px 8px 18px}
 .composer:focus-within{border-color:#4a4a4a}
+textarea:focus,textarea:focus-visible{outline:none;box-shadow:none}
 textarea{flex:1;resize:none;background:none;border:0;color:var(--text);font:inherit;line-height:1.5;max-height:180px;padding:8px 0;outline:0}
 textarea::placeholder{color:var(--muted)}
 .send{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
@@ -111,7 +114,7 @@ textarea::placeholder{color:var(--muted)}
       New chat
     </button>
     <div class="list" id="list" aria-label="Chat history"></div>
-    <div class="side-foot">28.97M parameters · built by Shiva Saini</div>
+    <div class="side-foot">Built by <a href="https://shivasainiportfolio.vercel.app" target="_blank" rel="noopener">Shiva Saini</a></div>
   </aside>
   <div class="scrim" id="scrim"></div>
 
@@ -128,7 +131,7 @@ textarea::placeholder{color:var(--muted)}
       <section class="hero" id="hero">
         <div class="logo" aria-hidden="true">S</div>
         <h1>What can I help with?</h1>
-        <p>Synthro is a small language model trained from scratch. English, Hinglish aur maths.</p>
+        <p>A 28.97M parameter language model trained from scratch. English, Hinglish aur maths.</p>
         <div class="chips" id="chips"></div>
       </section>
       <div class="thread" id="thread" aria-live="polite"></div>
